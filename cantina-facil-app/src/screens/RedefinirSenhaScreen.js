@@ -8,18 +8,18 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { recuperarSenha } from "../../firebase/auth/authService";
+import { redefinirSenha } from "../../firebase/auth/authService";
 
 import SetaVoltar from "../components/SetaVoltar";
 
-export default function RecuperarSenha() {
+export default function RedefinirSenha() {
   const navigation = useNavigation();
   const [email, setEmail] = useState("");
   const [mensagem, setMensagem] = useState("");
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
 
-  const handleRecuperar = async () => {
+  const handleRedefinir = async () => {
     setMensagem("");
     setErro("");
 
@@ -30,8 +30,8 @@ export default function RecuperarSenha() {
     setCarregando(true);
 
     try {
-      await recuperarSenha(email.trim());
-      setMensagem("E-mail de recuperação enviado.");
+      await redefinirSenha(email.trim());
+      setMensagem("E-mail pararedefinir senha enviado.");
       setTimeout(() => {
         navigation.goBack();
       }, 2000);
@@ -46,8 +46,8 @@ export default function RecuperarSenha() {
       } else if (error.code === "auth/network-request-failed") {
         setErro("Falha na conexão. Verifique sua internet.");
       } else {
-        setErro("Erro ao enviar e-mail de recuperação. Tente novamente.");
-        console.error("Erro ao enviar e-mail de recuperação:", error);
+        setErro("Erro ao enviar e-mail para redefinir senha. Tente novamente.");
+        console.error("Erro ao enviar e-mail para redefinir senha:", error);
       }
     } finally {
       setCarregando(false);
@@ -57,7 +57,7 @@ export default function RecuperarSenha() {
   return (
     <View style={styles.container}>
       <SetaVoltar onPress={() => navigation.goBack()} />
-      <Text style={styles.titulo}>Recuperar Senha</Text>
+      <Text style={styles.titulo}>Redefinir Senha</Text>
       <Text style={styles.subTitulo}>
         Verifique sua caixa de entrada e também a pasta de spam ou promoções.
       </Text>
@@ -76,7 +76,7 @@ export default function RecuperarSenha() {
 
       <TouchableOpacity
         style={[styles.button, !email.trim() && { opacity: 0.5 }]}
-        onPress={handleRecuperar}
+        onPress={handleRedefinir}
         disabled={!email.trim() || carregando}
       >
         {carregando ? (

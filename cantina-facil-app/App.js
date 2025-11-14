@@ -7,12 +7,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import LoginScreen from "./src/screens/LoginScreen";
 import CadastroScreen from "./src/screens/CadastroScreen";
-import RecuperarSenhaScreen from "./src/screens/RecuperarSenhaScreen";
+import RedefinirSenhaScreen from "./src/screens/RedefinirSenhaScreen";
 import CartScreen from "./src/screens/CartScreen";
 
 import AppTabs from "./src/components/AppTabs";
 import { CartProvider } from "./src/components/CartContext";
 import FloatingCartButton from "./src/components/FloatingCartButton";
+import PaymentScreen from "./src/screens/PaymentScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -32,15 +33,10 @@ export default function App() {
           <Stack.Navigator initialRouteName="Login" screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Login" component={LoginScreen} />
             <Stack.Screen name="Cadastro" component={CadastroScreen} />
-            <Stack.Screen name="RecuperarSenha" component={RecuperarSenhaScreen} />
-
-            {/* App com abas (cada aba tem seu Stack interno) */}
+            <Stack.Screen name="RedefinirSenha" component={RedefinirSenhaScreen} />
             <Stack.Screen name="Tabs" component={withCartFab(AppTabs)} />
-
-            {/* Carrinho pode (ou não) mostrar a tab bar. 
-                Se você quiser que a tab bar apareça também no Carrinho,
-                coloque o Carrinho dentro de algum Stack de aba em AppTabs. */}
             <Stack.Screen name="Carrinho" component={CartScreen} />
+            <Stack.Screen name="Pagamento" component={PaymentScreen} />
           </Stack.Navigator>
         </SafeAreaView>
       </NavigationContainer>

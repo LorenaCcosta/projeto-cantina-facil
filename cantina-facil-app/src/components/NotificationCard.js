@@ -1,15 +1,6 @@
-// src/components/NotificationCard.js
 import React from "react";
 import { View, Text, StyleSheet, Image } from "react-native";
 
-/**
- * props:
- * - titulo: string
- * - descricao: string
- * - quando: string (ex.: "Agora", "1d")
- * - iconSource: require(...) | {uri: string}
- * - bg?: string (cor do quadradinho do ícone)
- */
 export default function NotificationCard({ titulo, descricao, quando, iconSource, bg = "#FFE7A2" }) {
   return (
     <View style={[styles.row, { backgroundColor: "#FFF3D2" }]} pointerEvents="none">
