@@ -6,7 +6,7 @@ import {
   formatOrderCode,
   getFirstName,
   normalizeText,
-} from "../src/shared/utils/formatters.js";
+} from "../src/shared/utils/formatters.ts";
 
 test("formatCurrency formats BRL values safely", () => {
   const formatted = formatCurrency(12.5);

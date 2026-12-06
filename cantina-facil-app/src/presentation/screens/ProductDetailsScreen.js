@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { formatCurrency } from "../../shared/utils/formatters";
 import BackButton from "../components/BackButton";
 import QuantityStepper from "../components/QuantityStepper";
@@ -31,11 +38,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
     <View style={styles.container}>
       <Image source={{ uri: produto.imagemUrl }} style={styles.img} />
 
-      <BackButton
-        onPress={() => navigation.goBack()}
-        style={styles.backBtn}
-        size={24}
-      />
+      <BackButton onPress={() => navigation.goBack()} style={styles.backBtn} size={24} />
 
       <ScrollView style={styles.body}>
         <Text style={styles.name}>{produto.nome}</Text>
@@ -54,9 +57,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
           />
 
           <TouchableOpacity style={styles.addBtn} onPress={handleAddToCart}>
-            <Text style={styles.addBtnText}>
-              Adicionar ({formatCurrency(subtotal)})
-            </Text>
+            <Text style={styles.addBtnText}>Adicionar ({formatCurrency(subtotal)})</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

@@ -8,7 +8,7 @@ import {
   decreaseCartItem,
   removeCartItem,
   setCartItemQuantity,
-} from "../src/domain/entities/cart.js";
+} from "../src/domain/entities/cart.ts";
 
 const coxinha = { id: "1", nome: "Coxinha", preco: 6.5, imagemUrl: "https://img/1.png" };
 const suco = { id: "2", nome: "Suco", preco: 5, imagemUrl: null };
@@ -24,7 +24,10 @@ test("addCartItem adds new item and increments existing item immutably", () => {
 });
 
 test("decreaseCartItem decrements quantity and removes item when zero", () => {
-  const items = [{ ...coxinha, qtd: 2 }, { ...suco, qtd: 1 }];
+  const items = [
+    { ...coxinha, qtd: 2 },
+    { ...suco, qtd: 1 },
+  ];
   const afterDec = decreaseCartItem(items, "1");
   assert.equal(afterDec[0].qtd, 1);
 
@@ -40,13 +43,19 @@ test("setCartItemQuantity updates or removes item", () => {
 });
 
 test("removeCartItem removes matching item", () => {
-  const items = [{ ...coxinha, qtd: 2 }, { ...suco, qtd: 1 }];
+  const items = [
+    { ...coxinha, qtd: 2 },
+    { ...suco, qtd: 1 },
+  ];
   const result = removeCartItem(items, "1");
   assert.deepEqual(result, [{ ...suco, qtd: 1 }]);
 });
 
 test("calculateCartCount, calculateCartTotal, and buildOrderItemsFromCart", () => {
-  const items = [{ ...coxinha, qtd: 2 }, { ...suco, qtd: 3 }];
+  const items = [
+    { ...coxinha, qtd: 2 },
+    { ...suco, qtd: 3 },
+  ];
   assert.equal(calculateCartCount(items), 5);
   assert.equal(calculateCartTotal(items), 28);
   assert.deepEqual(buildOrderItemsFromCart(items), [

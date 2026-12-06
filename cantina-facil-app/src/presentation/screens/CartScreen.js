@@ -22,10 +22,7 @@ export default function CartScreen() {
 
     return (
       <View style={styles.itemRow}>
-        <TouchableOpacity
-          onPress={() => goToDetails(item)}
-          style={styles.itemMain}
-        >
+        <TouchableOpacity onPress={() => goToDetails(item)} style={styles.itemMain}>
           <Image source={{ uri: item.imagemUrl }} style={styles.itemImg} />
           <View style={{ flex: 1 }}>
             <Text numberOfLines={1} style={styles.itemName}>

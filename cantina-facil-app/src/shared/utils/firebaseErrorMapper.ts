@@ -1,4 +1,6 @@
-const LOGIN_ERROR_MAP = {
+import type { AuthErrorContext, AuthErrorDescriptor } from "../../domain/types.ts";
+
+const LOGIN_ERROR_MAP: Record<string, AuthErrorDescriptor> = {
   "auth/user-disabled": {
     field: null,
     isAlert: true,
@@ -23,7 +25,7 @@ const LOGIN_ERROR_MAP = {
   },
 };
 
-const REGISTER_ERROR_MAP = {
+const REGISTER_ERROR_MAP: Record<string, AuthErrorDescriptor> = {
   "auth/email-already-in-use": {
     field: "email",
     isAlert: false,
@@ -57,7 +59,7 @@ const REGISTER_ERROR_MAP = {
   },
 };
 
-const RESET_PASSWORD_ERROR_MAP = {
+const RESET_PASSWORD_ERROR_MAP: Record<string, AuthErrorDescriptor> = {
   "auth/user-not-found": {
     field: "email",
     isAlert: false,
@@ -80,7 +82,10 @@ const RESET_PASSWORD_ERROR_MAP = {
   },
 };
 
-const CONTEXT_CONFIG = {
+const CONTEXT_CONFIG: Record<
+  AuthErrorContext,
+  { map: Record<string, AuthErrorDescriptor>; fallback: AuthErrorDescriptor }
+> = {
   login: {
     map: LOGIN_ERROR_MAP,
     fallback: {
@@ -110,13 +115,16 @@ const CONTEXT_CONFIG = {
 
 /**
  * Maps a Firebase Auth error to a structured UI error descriptor.
- * @param {*} error
- * @param {"login"|"register"|"resetPassword"} [context="login"]
- * @returns {{ field: string|null, message: string, isAlert: boolean, alertTitle?: string }}
  */
-export function mapAuthError(error, context = "login") {
+export function mapAuthError(
+  error: unknown,
+  context: AuthErrorContext = "login"
+): AuthErrorDescriptor {
   const cfg = CONTEXT_CONFIG[context] || CONTEXT_CONFIG.login;
-  const code = error?.code;
+  const code =
+    typeof error === "object" && error !== null && "code" in error
+      ? String((error as { code?: unknown }).code || "")
+      : "";
   const mapped = (code && cfg.map[code]) || cfg.fallback;
   return { ...mapped };
 }

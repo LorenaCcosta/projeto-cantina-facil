@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   validatePasswordReset,
   validateRegistration,
-} from "../src/domain/usecases/authValidation.js";
+} from "../src/domain/usecases/authValidation.ts";
 
 test("validateRegistration catches missing fields, mismatched passwords, and terms", () => {
   const invalid = validateRegistration({

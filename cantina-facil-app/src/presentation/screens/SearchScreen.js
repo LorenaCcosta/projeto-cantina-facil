@@ -108,7 +108,9 @@ export default function SearchScreen() {
               onPress={() => setCategory(cat)}
               style={[styles.chip, active && styles.chipActive]}
             >
-              <Text style={[styles.chipText, active && styles.chipTextActive]}>{cat}</Text>
+              <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                {cat}
+              </Text>
             </TouchableOpacity>
           );
         })}

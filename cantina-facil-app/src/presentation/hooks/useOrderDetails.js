@@ -3,23 +3,17 @@ import { orderRepository } from "../../data/container";
 
 export function useOrderDetails(orderId) {
   const [order, setOrder] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(orderId));
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!orderId) {
-      setOrder(null);
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-    setError("");
+    if (!orderId) return undefined;
 
     const unsubscribe = orderRepository.subscribeOrderById(
       orderId,
       (nextOrder) => {
         setOrder(nextOrder);
+        setError("");
         setLoading(false);
       },
       () => {
@@ -31,5 +25,9 @@ export function useOrderDetails(orderId) {
     return () => unsubscribe?.();
   }, [orderId]);
 
-  return { order, loading, error };
+  return {
+    order: orderId ? order : null,
+    loading: orderId ? loading : false,
+    error: orderId ? error : "",
+  };
 }

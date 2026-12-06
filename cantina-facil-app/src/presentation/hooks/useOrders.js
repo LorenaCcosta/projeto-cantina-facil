@@ -10,21 +10,13 @@ export function useOrders() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!authReady) return;
-
-    if (!uid) {
-      setOrders([]);
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-    setError("");
+    if (!authReady || !uid) return undefined;
 
     const unsubscribe = orderRepository.subscribeUserOrders(
       uid,
       (nextOrders) => {
         setOrders(nextOrders);
+        setError("");
         setLoading(false);
       },
       () => {
@@ -36,19 +28,23 @@ export function useOrders() {
     return () => unsubscribe?.();
   }, [authReady, uid]);
 
+  const activeOrders = useMemo(() => (uid ? orders : []), [uid, orders]);
+
   const filteredOrders = useMemo(() => {
-    if (status === "all") return orders;
-    return orders.filter((order) => order.status === status);
-  }, [orders, status]);
+    if (status === "all") return activeOrders;
+    return activeOrders.filter((order) => order.status === status);
+  }, [activeOrders, status]);
+
+  const isLoading = !authReady || (Boolean(uid) && loading);
 
   return {
     uid,
     authReady,
-    orders,
+    orders: activeOrders,
     filteredOrders,
     status,
     setStatus,
-    loading,
-    error,
+    loading: isLoading,
+    error: uid ? error : "",
   };
 }

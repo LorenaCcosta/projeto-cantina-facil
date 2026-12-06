@@ -81,9 +81,7 @@ export default function ProfileScreen() {
           <ProfileOptionRow key={opt.label} icon={opt.icon} label={opt.label} />
         ))}
 
-        <Text style={[styles.sectionTitle, { marginTop: SPACING.lg }]}>
-          Preferências
-        </Text>
+        <Text style={[styles.sectionTitle, { marginTop: SPACING.lg }]}>Preferências</Text>
         {PREFERENCE_OPTIONS.map((opt) => (
           <ProfileOptionRow key={opt.label} icon={opt.icon} label={opt.label} />
         ))}

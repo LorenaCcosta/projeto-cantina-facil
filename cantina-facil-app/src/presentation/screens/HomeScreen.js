@@ -138,7 +138,10 @@ export default function HomeScreen({ navigation }) {
             ))}
 
             {Array.from({ length: 3 - row.length }).map((_, i) => (
-              <View key={`sp-${i}`} style={[styles.card, { width: cardWidth, opacity: 0 }]} />
+              <View
+                key={`sp-${i}`}
+                style={[styles.card, { width: cardWidth, opacity: 0 }]}
+              />
             ))}
           </View>
         )}
@@ -196,7 +199,11 @@ const styles = StyleSheet.create({
     marginLeft: 122,
     marginBottom: SPACING.md,
   },
-  canteenName: { fontWeight: "700", color: COLORS.textSecondary, fontSize: FONT_SIZES.lg },
+  canteenName: {
+    fontWeight: "700",
+    color: COLORS.textSecondary,
+    fontSize: FONT_SIZES.lg,
+  },
 
   tabs: { paddingTop: 10, paddingBottom: 6, columnGap: 20 },
   tabBtn: { paddingVertical: 4, paddingHorizontal: 2 },

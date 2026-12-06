@@ -17,7 +17,7 @@ export const COLORS = {
   error: "#D32F2F",
   success: "#0E7A3D",
   pix: "#00C4B4",
-};
+} as const;
 
 export const SPACING = {
   xs: 4,
@@ -26,7 +26,7 @@ export const SPACING = {
   lg: 16,
   xl: 20,
   xxl: 24,
-};
+} as const;
 
 export const RADII = {
   sm: 4,
@@ -34,7 +34,7 @@ export const RADII = {
   lg: 10,
   xl: 12,
   pill: 999,
-};
+} as const;
 
 export const FONT_SIZES = {
   xs: 12,
@@ -44,4 +44,4 @@ export const FONT_SIZES = {
   xl: 18,
   xxl: 20,
   title: 28,
-};
+} as const;

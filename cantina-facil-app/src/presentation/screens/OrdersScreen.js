@@ -67,9 +67,7 @@ export default function OrdersScreen() {
         <TouchableOpacity
           style={styles.actionBtn}
           activeOpacity={0.9}
-          onPress={() =>
-            navigation.navigate(ROUTES.ORDER_DETAILS, { orderId: item.id })
-          }
+          onPress={() => navigation.navigate(ROUTES.ORDER_DETAILS, { orderId: item.id })}
         >
           <Ionicons name="document-text-outline" size={16} color={COLORS.textPrimary} />
           <Text style={styles.actionText}>Detalhes</Text>

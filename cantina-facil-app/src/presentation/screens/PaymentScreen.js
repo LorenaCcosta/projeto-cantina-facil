@@ -19,8 +19,7 @@ function Radio({ selected }) {
 
 export default function PaymentScreen() {
   const navigation = useNavigation();
-  const { selectedMethod, setSelectedMethod, submitting, finalizeOrder } =
-    useCheckout();
+  const { selectedMethod, setSelectedMethod, submitting, finalizeOrder } = useCheckout();
 
   return (
     <View style={styles.container}>

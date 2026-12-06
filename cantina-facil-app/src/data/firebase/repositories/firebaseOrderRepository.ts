@@ -8,11 +8,28 @@ import {
   serverTimestamp,
   where,
 } from "firebase/firestore";
-import { db } from "../firebaseConfig";
-import { mapDocToOrder, mapOrderInputToFirestore } from "../mappers/orderMapper";
+import type { Order, OrderInput, OrderRepository } from "../../../domain/types.ts";
+import { db } from "../firebaseConfig.ts";
+import { mapDocToOrder, mapOrderInputToFirestore } from "../mappers/orderMapper.ts";
 
-export const firebaseOrderRepository = {
-  async createOrder({ userId, items, total, paymentMethod }) {
+function getMillis(ts: unknown): number {
+  if (
+    typeof ts === "object" &&
+    ts !== null &&
+    typeof (ts as { toMillis?: () => number }).toMillis === "function"
+  ) {
+    return (ts as { toMillis: () => number }).toMillis();
+  }
+  return 0;
+}
+
+export const firebaseOrderRepository: OrderRepository = {
+  async createOrder({
+    userId,
+    items,
+    total,
+    paymentMethod,
+  }: Omit<OrderInput, "createdAt">): Promise<string> {
     const payload = mapOrderInputToFirestore({
       userId,
       items,
@@ -24,7 +41,11 @@ export const firebaseOrderRepository = {
     return ref.id;
   },
 
-  subscribeUserOrders(userId, onData, onError) {
+  subscribeUserOrders(
+    userId: string,
+    onData: (orders: Order[]) => void,
+    onError?: (error: unknown) => void
+  ): () => void {
     if (!userId) {
       onData([]);
       return () => {};
@@ -53,11 +74,7 @@ export const firebaseOrderRepository = {
             fallbackQuery,
             (snap2) => {
               const orders = snap2.docs.map(mapDocToOrder);
-              orders.sort((a, b) => {
-                const ta = a.createdAt?.toMillis?.() ?? 0;
-                const tb = b.createdAt?.toMillis?.() ?? 0;
-                return tb - ta;
-              });
+              orders.sort((a, b) => getMillis(b.createdAt) - getMillis(a.createdAt));
               onData(orders);
             },
             (fallbackErr) => onError?.(fallbackErr)
@@ -71,7 +88,11 @@ export const firebaseOrderRepository = {
     return () => activeUnsub();
   },
 
-  subscribeOrderById(orderId, onData, onError) {
+  subscribeOrderById(
+    orderId: string,
+    onData: (order: Order | null) => void,
+    onError?: (error: unknown) => void
+  ): () => void {
     if (!orderId) {
       onData(null);
       return () => {};

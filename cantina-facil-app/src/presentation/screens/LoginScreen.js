@@ -112,7 +112,10 @@ export default function LoginScreen() {
         </Text>
 
         <TouchableOpacity
-          style={[styles.primaryButton, (!email.trim() || !password) && styles.disabledButton]}
+          style={[
+            styles.primaryButton,
+            (!email.trim() || !password) && styles.disabledButton,
+          ]}
           onPress={handleLogin}
           disabled={isDisabled}
         >
@@ -178,7 +181,11 @@ const styles = StyleSheet.create({
     paddingRight: 54,
   },
   labelEmail: { marginLeft: SPACING.sm, marginBottom: SPACING.xs },
-  labelPassword: { marginLeft: SPACING.sm, marginBottom: SPACING.xs, marginTop: SPACING.sm },
+  labelPassword: {
+    marginLeft: SPACING.sm,
+    marginBottom: SPACING.xs,
+    marginTop: SPACING.sm,
+  },
   iconEye: {
     position: "absolute",
     right: 16,

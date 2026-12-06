@@ -1,9 +1,7 @@
 /**
  * Formats a numeric value as Brazilian Real (BRL).
- * @param {number|string} value
- * @returns {string}
  */
-export function formatCurrency(value) {
+export function formatCurrency(value: unknown): string {
   const num = Number(value);
   const safeValue = Number.isFinite(num) ? num : 0;
 
@@ -17,22 +15,37 @@ export function formatCurrency(value) {
   }
 }
 
+interface FirestoreTimestampLike {
+  toDate: () => Date;
+}
+
+function isFirestoreTimestamp(value: unknown): value is FirestoreTimestampLike {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as FirestoreTimestampLike).toDate === "function"
+  );
+}
+
 /**
  * Formats a Firestore Timestamp, Date, number, or ISO string to pt-BR locale string.
- * @param {*} timestamp
- * @returns {string}
  */
-export function formatDate(timestamp) {
+export function formatDate(timestamp: unknown): string {
   try {
     if (timestamp === null || timestamp === undefined || timestamp === "") {
       return "-";
     }
-    const date =
-      typeof timestamp?.toDate === "function"
-        ? timestamp.toDate()
-        : timestamp instanceof Date
-          ? timestamp
-          : new Date(timestamp);
+
+    let date: Date;
+    if (isFirestoreTimestamp(timestamp)) {
+      date = timestamp.toDate();
+    } else if (timestamp instanceof Date) {
+      date = timestamp;
+    } else if (typeof timestamp === "string" || typeof timestamp === "number") {
+      date = new Date(timestamp);
+    } else {
+      return "-";
+    }
 
     if (Number.isNaN(date.getTime())) {
       return "-";
@@ -45,10 +58,8 @@ export function formatDate(timestamp) {
 
 /**
  * Extracts the first whitespace-delimited token from a full name.
- * @param {string} [fullName=""]
- * @returns {string}
  */
-export function getFirstName(fullName = "") {
+export function getFirstName(fullName = ""): string {
   const trimmed = String(fullName || "").trim();
   if (!trimmed) return "";
   return trimmed.split(/\s+/)[0] || "";
@@ -56,10 +67,8 @@ export function getFirstName(fullName = "") {
 
 /**
  * Normalizes text for case- and accent-insensitive comparisons.
- * @param {string} [str=""]
- * @returns {string}
  */
-export function normalizeText(str = "") {
+export function normalizeText(str = ""): string {
   return String(str || "")
     .toLowerCase()
     .normalize("NFD")
@@ -68,9 +77,9 @@ export function normalizeText(str = "") {
 
 /**
  * Formats an order ID into a short uppercase display code.
- * @param {string} [orderId=""]
- * @returns {string}
  */
-export function formatOrderCode(orderId = "") {
-  return `#${String(orderId || "").slice(0, 6).toUpperCase()}`;
+export function formatOrderCode(orderId = ""): string {
+  return `#${String(orderId || "")
+    .slice(0, 6)
+    .toUpperCase()}`;
 }

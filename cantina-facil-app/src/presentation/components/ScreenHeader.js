@@ -11,7 +11,11 @@ export default function ScreenHeader({
 }) {
   return (
     <View style={[styles.header, showBorder && styles.border]}>
-      {onBack ? <BackButton onPress={onBack} size={22} /> : <View style={styles.placeholder} />}
+      {onBack ? (
+        <BackButton onPress={onBack} size={22} />
+      ) : (
+        <View style={styles.placeholder} />
+      )}
       <Text style={styles.title} numberOfLines={1}>
         {title}
       </Text>

@@ -15,4 +15,4 @@ export const ROUTES = {
   PAYMENT: "Pagamento",
   ORDERS_ROOT: "OrdersRoot",
   ORDER_DETAILS: "OrderDetails",
-};
+} as const;

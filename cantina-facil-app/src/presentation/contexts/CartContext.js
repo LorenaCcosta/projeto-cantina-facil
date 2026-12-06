@@ -35,10 +35,7 @@ export function CartProvider({ children }) {
   const count = useMemo(() => calculateCartCount(items), [items]);
   const total = useMemo(() => calculateCartTotal(items), [items]);
 
-  const stateValue = useMemo(
-    () => ({ items, count, total }),
-    [items, count, total]
-  );
+  const stateValue = useMemo(() => ({ items, count, total }), [items, count, total]);
 
   const actionsValue = useMemo(
     () => ({ addItem, decrease, setQty, removeItem, clear }),
@@ -47,9 +44,7 @@ export function CartProvider({ children }) {
 
   return (
     <CartActionsContext.Provider value={actionsValue}>
-      <CartStateContext.Provider value={stateValue}>
-        {children}
-      </CartStateContext.Provider>
+      <CartStateContext.Provider value={stateValue}>{children}</CartStateContext.Provider>
     </CartActionsContext.Provider>
   );
 }

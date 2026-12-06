@@ -1,3 +1,10 @@
+import type {
+  PasswordResetValidationResult,
+  RegistrationErrors,
+  RegistrationInput,
+  RegistrationValidationResult,
+} from "../types.ts";
+
 /**
  * Validates registration form fields before calling the auth repository.
  */
@@ -7,8 +14,8 @@ export function validateRegistration({
   password = "",
   confirmPassword = "",
   acceptedTerms = false,
-}) {
-  const errors = {
+}: RegistrationInput): RegistrationValidationResult {
+  const errors: RegistrationErrors = {
     name: "",
     email: "",
     password: "",
@@ -39,7 +46,7 @@ export function validateRegistration({
 /**
  * Validates password reset email input.
  */
-export function validatePasswordReset(email = "") {
+export function validatePasswordReset(email = ""): PasswordResetValidationResult {
   if (!String(email).trim()) {
     return { isValid: false, error: "Por favor, insira um e-mail." };
   }

@@ -103,10 +103,7 @@ export default function OrderDetailsScreen() {
 
   return (
     <View style={styles.container}>
-      <ScreenHeader
-        title="Detalhe do Pedido"
-        onBack={() => navigation.goBack()}
-      />
+      <ScreenHeader title="Detalhe do Pedido" onBack={() => navigation.goBack()} />
 
       <View style={styles.topCard}>
         <View style={styles.rowSpace}>

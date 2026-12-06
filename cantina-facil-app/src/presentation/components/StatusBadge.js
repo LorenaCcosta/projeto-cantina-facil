@@ -7,8 +7,7 @@ import {
 import { FONT_SIZES, RADII } from "../theme/tokens";
 
 export default function StatusBadge({ status }) {
-  const { label, bg, color } =
-    ORDER_STATUS_CONFIG[status] || DEFAULT_ORDER_STATUS_CONFIG;
+  const { label, bg, color } = ORDER_STATUS_CONFIG[status] || DEFAULT_ORDER_STATUS_CONFIG;
 
   return (
     <View style={[styles.badge, { backgroundColor: bg }]}>

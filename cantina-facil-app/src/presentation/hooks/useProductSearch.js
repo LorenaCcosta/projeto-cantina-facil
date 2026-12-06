@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { productRepository } from "../../data/container";
 import { ALL_CATEGORY } from "../../domain/constants/catalog";
 import { filterAndSortProducts } from "../../domain/usecases/catalogUseCases";
@@ -6,41 +6,37 @@ import { filterAndSortProducts } from "../../domain/usecases/catalogUseCases";
 export function useProductSearch(initialCategory = ALL_CATEGORY) {
   const [queryText, setQueryText] = useState("");
   const [category, setCategory] = useState(initialCategory || ALL_CATEGORY);
+  const [prevInitialCategory, setPrevInitialCategory] = useState(initialCategory);
   const [allProducts, setAllProducts] = useState([]);
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const hasLoadedRef = useRef(false);
 
-  // Sync category when navigating from HomeScreen ("Ver tudo")
-  useEffect(() => {
+  if (initialCategory !== prevInitialCategory) {
+    setPrevInitialCategory(initialCategory);
     if (initialCategory) {
       setCategory(initialCategory);
     }
-  }, [initialCategory]);
+  }
 
   // Load available products once and filter locally (eliminates N-fallback Firestore reads & race conditions)
   useEffect(() => {
     let active = true;
 
-    async function loadCatalog() {
-      if (hasLoadedRef.current) return;
-      setLoading(true);
-      setError("");
-      try {
-        const products = await productRepository.getAvailableProducts();
+    productRepository
+      .getAvailableProducts()
+      .then((products) => {
         if (!active) return;
         setAllProducts(products);
-        hasLoadedRef.current = true;
-      } catch {
+        setError("");
+        setLoading(false);
+      })
+      .catch(() => {
         if (!active) return;
         setError("Erro ao buscar produtos.");
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
+        setLoading(false);
+      });
 
-    loadCatalog();
     return () => {
       active = false;
     };
