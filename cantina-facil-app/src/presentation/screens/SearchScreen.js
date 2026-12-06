@@ -109,13 +109,6 @@ export default function SearchScreen() {
       >
         {SEARCH_CATEGORIES.map((cat) => {
           const active = category === cat;
-          let emptyMessage = "Busque por nome do produto.";
-          if (error) {
-            emptyMessage = error;
-          } else if (hasActiveFilter) {
-            emptyMessage = "Nada encontrado.";
-          }
-
           return (
             <TouchableOpacity
               key={cat}
