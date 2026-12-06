@@ -1,7 +1,7 @@
 # Cantina Fácil
 
-[![CI](https://github.com/LorenaCcosta/projeto-cantina-facil/actions/workflows/ci.yml/badge.svg)](https://github.com/LorenaCcosta/projeto-cantina-facil/actions/workflows/ci.yml)
-[![Deploy GitHub Pages](https://github.com/LorenaCcosta/projeto-cantina-facil/actions/workflows/pages.yml/badge.svg)](https://github.com/LorenaCcosta/projeto-cantina-facil/actions/workflows/pages.yml)
+[![CI](https://github.com/wendelmax/projeto-cantina-facil/actions/workflows/ci.yml/badge.svg)](https://github.com/wendelmax/projeto-cantina-facil/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/wendelmax/projeto-cantina-facil/actions/workflows/pages.yml/badge.svg)](https://github.com/wendelmax/projeto-cantina-facil/actions/workflows/pages.yml)
 [![Expo SDK](https://img.shields.io/badge/Expo-SDK%2053-000020?logo=expo&logoColor=white)](https://expo.dev/)
 [![React Native](https://img.shields.io/badge/React%20Native-0.79-61DAFB?logo=react&logoColor=black)](https://reactnative.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -10,7 +10,7 @@
 
 Aplicativo mobile e web de pedidos para cantina, desenvolvido em React Native com Expo e Firebase.
 
-> **Demo Web (GitHub Pages):** https://lorenaccosta.github.io/projeto-cantina-facil/
+> **Demo Web (GitHub Pages):** https://wendelmax.github.io/projeto-cantina-facil/
 
 ## Funcionalidades
 
@@ -25,7 +25,7 @@ Aplicativo mobile e web de pedidos para cantina, desenvolvido em React Native co
 
 ## Arquitetura
 
-O código-fonte em `cantina-facil-app/src` segue uma estrutura em camadas inspirada em Clean Architecture e princípios SOLID, com camadas centrais tipadas em **TypeScript (strict)**:
+O código-fonte em `src/` segue uma estrutura em camadas inspirada em Clean Architecture e princípios SOLID, com camadas centrais tipadas em **TypeScript (strict)**:
 
 ```text
 src/
@@ -47,14 +47,13 @@ src/
 ## Como rodar o projeto
 
 ```bash
-cd cantina-facil-app
 cp .env.example .env
 # Preencha as variáveis EXPO_PUBLIC_FIREBASE_* no arquivo .env
 npm install
 npx expo start
 ```
 
-## Scripts disponíveis (`cantina-facil-app/`)
+## Scripts disponíveis
 
 | Script | Descrição |
 |---|---|
@@ -71,4 +70,3 @@ npx expo start
 
 - **CI ([ci.yml](.github/workflows/ci.yml))**: executa `typecheck`, `lint`, `format:check`, `test` e `build:web` em pushes e Pull Requests para `main`.
 - **GitHub Pages ([pages.yml](.github/workflows/pages.yml))**: publica automaticamente o build estático do Expo Web em pushes para `main`.
-  - Para ativar no repositório pela primeira vez, acesse **Settings → Pages → Source** e selecione **GitHub Actions**.
