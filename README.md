@@ -5,14 +5,25 @@ Aplicativo mobile de pedidos para cantina, desenvolvido em React Native com Expo
 ## Funcionalidades
 
 - Cadastro, login e redefinição de senha (Firebase Authentication)
-- Listagem de produtos por categoria, carregados em tempo real do Firestore
-- Busca de produtos
-- Detalhes do produto
+- Listagem de produtos por categoria, carregados do Firestore
+- Busca de produtos por texto e categoria
+- Detalhes do produto com controle de quantidade
 - Carrinho de compras com gerenciamento de estado via Context API (adicionar, remover, alterar quantidade e cálculo automático do total)
 - Fluxo de pagamento
-- Histórico e detalhes de pedidos
-- Perfil do usuário e carteira
-- Notificações
+- Histórico e detalhes de pedidos em tempo real
+- Perfil do usuário, carteira e notificações
+
+## Arquitetura
+
+O código-fonte em `cantina-facil-app/src` segue uma estrutura em camadas inspirada em Clean Architecture e princípios SOLID:
+
+```text
+src/
+├── domain/          # Regras de negócio puras (entidades, constantes e casos de uso)
+├── data/            # Infraestrutura Firebase, mappers, repositórios e container
+├── presentation/    # Theme tokens, contexts, hooks, navigation, components e screens
+└── shared/          # Utilitários puros (formatação e mapeamento de erros)
+```
 
 ## Tecnologias
 
@@ -25,8 +36,15 @@ Aplicativo mobile de pedidos para cantina, desenvolvido em React Native com Expo
 
 ```bash
 cd cantina-facil-app
+cp .env.example .env
+# Preencha as variáveis EXPO_PUBLIC_FIREBASE_* no arquivo .env
 npm install
 npx expo start
 ```
 
-É necessário criar seu próprio projeto no Firebase e adicionar o arquivo de configuração em `firebase/firebaseConfig.js` (não incluído no repositório por segurança).
+## Testes unitários
+
+```bash
+cd cantina-facil-app
+npm test
+```

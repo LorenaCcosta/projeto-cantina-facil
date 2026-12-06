@@ -1,0 +1,50 @@
+export const ORDER_STATUS = {
+  IN_PROGRESS: "em_andamento",
+  COMPLETED: "concluido",
+  CANCELED: "cancelado",
+};
+
+export const ORDER_STATUS_CONFIG = {
+  [ORDER_STATUS.IN_PROGRESS]: {
+    label: "Em andamento",
+    bg: "#FFF1D6",
+    color: "#9A5A00",
+  },
+  [ORDER_STATUS.COMPLETED]: {
+    label: "Concluído",
+    bg: "#DFF5E5",
+    color: "#0E7A3D",
+  },
+  [ORDER_STATUS.CANCELED]: {
+    label: "Cancelado",
+    bg: "#FFE1E1",
+    color: "#A30000",
+  },
+};
+
+export const DEFAULT_ORDER_STATUS_CONFIG = {
+  label: "Desconhecido",
+  bg: "#EEE",
+  color: "#333",
+};
+
+export const ORDER_FILTER_OPTIONS = [
+  { key: "all", label: "Todos" },
+  { key: ORDER_STATUS.IN_PROGRESS, label: "Em andamento" },
+  { key: ORDER_STATUS.COMPLETED, label: "Concluídos" },
+  { key: ORDER_STATUS.CANCELED, label: "Cancelados" },
+];
+
+export const PAYMENT_METHODS = [
+  { id: "wallet", label: "Dinheiro na carteira", icon: "wallet-outline", isWallet: true },
+  { id: "pix", label: "Pix", isPix: true },
+  { id: "money", label: "Dinheiro", icon: "cash-outline" },
+  { id: "card", label: "Cartão", icon: "card-outline" },
+];
+
+export const PAYMENT_METHOD_LABELS = {
+  wallet: "Carteira",
+  pix: "Pix",
+  money: "Dinheiro",
+  card: "Cartão",
+};

@@ -1,0 +1,122 @@
+const LOGIN_ERROR_MAP = {
+  "auth/user-disabled": {
+    field: null,
+    isAlert: true,
+    alertTitle: "Usuário desativado",
+    message: "Entre em contato com o suporte.",
+  },
+  "auth/network-request-failed": {
+    field: null,
+    isAlert: true,
+    alertTitle: "Erro de rede",
+    message: "Verifique sua conexão.",
+  },
+  "auth/invalid-credential": {
+    field: "form",
+    isAlert: false,
+    message: "E-mail ou senha incorreta.",
+  },
+  "auth/invalid-email": {
+    field: "form",
+    isAlert: false,
+    message: "E-mail inválido.",
+  },
+};
+
+const REGISTER_ERROR_MAP = {
+  "auth/email-already-in-use": {
+    field: "email",
+    isAlert: false,
+    message: "Este e-mail já está em uso.",
+  },
+  "auth/invalid-email": {
+    field: "email",
+    isAlert: false,
+    message: "E-mail inválido.",
+  },
+  "auth/weak-password": {
+    field: "password",
+    isAlert: false,
+    message: "Senha fraca, use pelo menos 6 caracteres.",
+  },
+  "auth/missing-password": {
+    field: "password",
+    isAlert: false,
+    message: "A senha é obrigatória.",
+  },
+  "auth/missing-email": {
+    field: "email",
+    isAlert: false,
+    message: "O e-mail é obrigatório.",
+  },
+  "auth/network-request-failed": {
+    field: null,
+    isAlert: true,
+    alertTitle: "Falha na conexão",
+    message: "Verifique sua internet.",
+  },
+};
+
+const RESET_PASSWORD_ERROR_MAP = {
+  "auth/user-not-found": {
+    field: "email",
+    isAlert: false,
+    message: "Usuário não encontrado.",
+  },
+  "auth/invalid-email": {
+    field: "email",
+    isAlert: false,
+    message: "E-mail inválido.",
+  },
+  "auth/missing-email": {
+    field: "email",
+    isAlert: false,
+    message: "O e-mail é obrigatório.",
+  },
+  "auth/network-request-failed": {
+    field: "email",
+    isAlert: false,
+    message: "Falha na conexão. Verifique sua internet.",
+  },
+};
+
+const CONTEXT_CONFIG = {
+  login: {
+    map: LOGIN_ERROR_MAP,
+    fallback: {
+      field: "form",
+      isAlert: false,
+      message: "Erro ao fazer login. Tente novamente.",
+    },
+  },
+  register: {
+    map: REGISTER_ERROR_MAP,
+    fallback: {
+      field: null,
+      isAlert: true,
+      alertTitle: "Erro ao cadastrar",
+      message: "Tente novamente.",
+    },
+  },
+  resetPassword: {
+    map: RESET_PASSWORD_ERROR_MAP,
+    fallback: {
+      field: "email",
+      isAlert: false,
+      message: "Erro ao enviar e-mail para redefinir senha. Tente novamente.",
+    },
+  },
+};
+
+/**
+ * Maps a Firebase Auth error to a structured UI error descriptor.
+ * @param {*} error
+ * @param {"login"|"register"|"resetPassword"} [context="login"]
+ * @returns {{ field: string|null, message: string, isAlert: boolean, alertTitle?: string }}
+ */
+export function mapAuthError(error, context = "login") {
+  const cfg = CONTEXT_CONFIG[context] || CONTEXT_CONFIG.login;
+  const code = error?.code;
+  const mapped = (code && cfg.map[code]) || cfg.fallback;
+  return { ...mapped };
+}
