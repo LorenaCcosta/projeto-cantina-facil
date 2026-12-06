@@ -121,10 +121,11 @@ export function mapAuthError(
   context: AuthErrorContext = "login"
 ): AuthErrorDescriptor {
   const cfg = CONTEXT_CONFIG[context] || CONTEXT_CONFIG.login;
-  const code =
+  const rawCode =
     typeof error === "object" && error !== null && "code" in error
-      ? String((error as { code?: unknown }).code || "")
-      : "";
+      ? (error as { code?: unknown }).code
+      : undefined;
+  const code = typeof rawCode === "string" ? rawCode : "";
   const mapped = (code && cfg.map[code]) || cfg.fallback;
   return { ...mapped };
 }

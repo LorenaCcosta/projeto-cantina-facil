@@ -1,7 +1,7 @@
 export const ROUTES = {
   LOGIN: "Login",
   REGISTER: "Cadastro",
-  RESET_PASSWORD: "RedefinirSenha",
+  RECOVER_ACCOUNT: "RedefinirSenha",
   TABS: "Tabs",
   HOME_TAB: "Início",
   SEARCH_TAB: "Busca",

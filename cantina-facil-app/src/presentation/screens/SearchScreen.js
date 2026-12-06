@@ -73,6 +73,13 @@ export default function SearchScreen() {
     </TouchableOpacity>
   );
 
+  let emptyMessage = "Busque por nome do produto.";
+  if (error) {
+    emptyMessage = error;
+  } else if (hasActiveFilter) {
+    emptyMessage = "Nada encontrado.";
+  }
+
   return (
     <View style={styles.container}>
       <ScreenHeader title="Busca" onBack={() => navigation.goBack()} />
@@ -102,6 +109,13 @@ export default function SearchScreen() {
       >
         {SEARCH_CATEGORIES.map((cat) => {
           const active = category === cat;
+          let emptyMessage = "Busque por nome do produto.";
+          if (error) {
+            emptyMessage = error;
+          } else if (hasActiveFilter) {
+            emptyMessage = "Nada encontrado.";
+          }
+
           return (
             <TouchableOpacity
               key={cat}
@@ -127,13 +141,7 @@ export default function SearchScreen() {
               <ActivityIndicator size="large" color={COLORS.primary} />
             </View>
           ) : (
-            <Text style={styles.empty}>
-              {error
-                ? error
-                : hasActiveFilter
-                  ? "Nada encontrado."
-                  : "Busque por nome do produto."}
-            </Text>
+            <Text style={styles.empty}>{emptyMessage}</Text>
           )
         }
       />

@@ -25,7 +25,7 @@ jobs:
           cache-dependency-path: cantina-facil-app/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Typecheck
         run: npm run typecheck

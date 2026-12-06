@@ -13,7 +13,7 @@ export function addCartItem(
   product: Product | null | undefined,
   qty = 1
 ): CartItem[] {
-  if (!product || product.id === undefined || product.id === null) {
+  if (product?.id == null) {
     return items;
   }
   const inc = parsePositiveInt(qty, 1);

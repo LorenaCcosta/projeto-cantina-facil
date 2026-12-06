@@ -36,7 +36,7 @@ export default function RootNavigator() {
     >
       <Stack.Screen name={ROUTES.LOGIN} component={LoginScreen} />
       <Stack.Screen name={ROUTES.REGISTER} component={RegisterScreen} />
-      <Stack.Screen name={ROUTES.RESET_PASSWORD} component={ResetPasswordScreen} />
+      <Stack.Screen name={ROUTES.RECOVER_ACCOUNT} component={ResetPasswordScreen} />
       <Stack.Screen name={ROUTES.TABS} component={AppTabsWithCart} />
       <Stack.Screen name={ROUTES.PRODUCT_DETAILS} component={ProductDetailsScreen} />
       <Stack.Screen name={ROUTES.CART} component={CartScreen} />

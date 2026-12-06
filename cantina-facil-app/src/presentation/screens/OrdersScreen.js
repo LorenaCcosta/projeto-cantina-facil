@@ -52,8 +52,8 @@ export default function OrdersScreen() {
 
       {!!item.items?.length && (
         <View style={{ marginTop: 10 }}>
-          {item.items.slice(0, 3).map((it, idx) => (
-            <Text key={idx} style={styles.itemLine}>
+          {item.items.slice(0, 3).map((it) => (
+            <Text key={it.id || it.nome} style={styles.itemLine}>
               {it.qtd}× {it.nome}
             </Text>
           ))}
@@ -83,6 +83,13 @@ export default function OrdersScreen() {
     </View>
   );
 
+  let emptyMessage = "Faça login para ver seus pedidos.";
+  if (error) {
+    emptyMessage = error;
+  } else if (uid) {
+    emptyMessage = "Nenhum pedido encontrado.";
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.tabs}>
@@ -107,15 +114,7 @@ export default function OrdersScreen() {
         keyExtractor={(o) => o.id}
         renderItem={renderOrder}
         contentContainerStyle={{ padding: SPACING.lg, paddingBottom: 32 }}
-        ListEmptyComponent={
-          <Text style={styles.empty}>
-            {error
-              ? error
-              : uid
-                ? "Nenhum pedido encontrado."
-                : "Faça login para ver seus pedidos."}
-          </Text>
-        }
+        ListEmptyComponent={<Text style={styles.empty}>{emptyMessage}</Text>}
       />
     </View>
   );

@@ -105,7 +105,7 @@ export default function LoginScreen() {
         {loginError ? <Text style={styles.errorText}>{loginError}</Text> : null}
 
         <Text
-          onPress={() => navigation.navigate(ROUTES.RESET_PASSWORD)}
+          onPress={() => navigation.navigate(ROUTES.RECOVER_ACCOUNT)}
           style={styles.forgotPassword}
         >
           Esqueceu sua senha?

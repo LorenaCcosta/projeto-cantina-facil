@@ -8,6 +8,10 @@ import { useCart } from "../contexts/CartContext";
 import { ROUTES } from "../navigation/routes";
 import { COLORS, FONT_SIZES, RADII, SPACING } from "../theme/tokens";
 
+function ItemSeparator() {
+  return <View style={styles.separator} />;
+}
+
 export default function CartScreen() {
   const navigation = useNavigation();
   const { items, addItem, decrease, clear, total } = useCart();
@@ -74,7 +78,7 @@ export default function CartScreen() {
         ListEmptyComponent={
           <Text style={styles.emptyText}>Seu carrinho está vazio.</Text>
         }
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={ItemSeparator}
       />
 
       <View style={styles.totalBar}>

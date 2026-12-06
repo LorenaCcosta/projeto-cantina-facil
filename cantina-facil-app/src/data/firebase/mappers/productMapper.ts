@@ -5,6 +5,10 @@ export interface DocSnapshotLike {
   data: () => Record<string, unknown> | undefined;
 }
 
+function asString(value: unknown, fallback = ""): string {
+  return typeof value === "string" && value.length > 0 ? value : fallback;
+}
+
 /**
  * Maps a Firestore product document snapshot to a normalized Product entity.
  */
@@ -12,10 +16,10 @@ export function mapDocToProduct(docSnap: DocSnapshotLike): Product {
   const data = docSnap.data() || {};
   return {
     id: docSnap.id,
-    nome: String(data.nome || ""),
-    descricao: String(data.descricao || ""),
+    nome: asString(data.nome),
+    descricao: asString(data.descricao),
     preco: Number(data.preco) || 0,
-    categoria: String(data.categoria || "Outros"),
+    categoria: asString(data.categoria, "Outros"),
     imagemUrl: typeof data.imagemUrl === "string" ? data.imagemUrl : null,
     disponivel: Boolean(data.disponivel),
   };

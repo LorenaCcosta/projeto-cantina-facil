@@ -29,9 +29,9 @@ export interface OrderItem {
 export interface Order {
   id: string;
   userId: string | null;
-  status: OrderStatus | string;
+  status: OrderStatus;
   total: number;
-  paymentMethod: PaymentMethodId | string;
+  paymentMethod: PaymentMethodId | "";
   createdAt: unknown;
   items: OrderItem[];
 }
@@ -40,7 +40,7 @@ export interface OrderInput {
   userId: string;
   items: CartItem[];
   total: number;
-  paymentMethod: PaymentMethodId | string;
+  paymentMethod: PaymentMethodId;
   createdAt?: unknown;
 }
 

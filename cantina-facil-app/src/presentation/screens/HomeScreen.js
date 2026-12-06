@@ -137,9 +137,9 @@ export default function HomeScreen({ navigation }) {
               </TouchableOpacity>
             ))}
 
-            {Array.from({ length: 3 - row.length }).map((_, i) => (
+            {["slot-1", "slot-2"].slice(0, 3 - row.length).map((slot) => (
               <View
-                key={`sp-${i}`}
+                key={`${row[0]?.id ?? "row"}-${slot}`}
                 style={[styles.card, { width: cardWidth, opacity: 0 }]}
               />
             ))}
