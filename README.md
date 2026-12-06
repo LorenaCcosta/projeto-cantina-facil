@@ -1,7 +1,7 @@
 # Cantina Fácil
 
-[![CI](https://github.com/wendelmax/projeto-cantina-facil/actions/workflows/ci.yml/badge.svg)](https://github.com/wendelmax/projeto-cantina-facil/actions/workflows/ci.yml)
-[![Deploy GitHub Pages](https://github.com/wendelmax/projeto-cantina-facil/actions/workflows/pages.yml/badge.svg)](https://github.com/wendelmax/projeto-cantina-facil/actions/workflows/pages.yml)
+[![CI](https://github.com/LorenaCcosta/projeto-cantina-facil/actions/workflows/ci.yml/badge.svg)](https://github.com/LorenaCcosta/projeto-cantina-facil/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/LorenaCcosta/projeto-cantina-facil/actions/workflows/pages.yml/badge.svg)](https://github.com/LorenaCcosta/projeto-cantina-facil/actions/workflows/pages.yml)
 [![Expo SDK](https://img.shields.io/badge/Expo-SDK%2053-000020?logo=expo&logoColor=white)](https://expo.dev/)
 [![React Native](https://img.shields.io/badge/React%20Native-0.79-61DAFB?logo=react&logoColor=black)](https://reactnative.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -10,7 +10,7 @@
 
 Aplicativo mobile e web de pedidos para cantina, desenvolvido em React Native com Expo e Firebase.
 
-> **Demo Web (GitHub Pages):** https://wendelmax.github.io/projeto-cantina-facil/
+> **Demo Web (GitHub Pages):** https://lorenaccosta.github.io/projeto-cantina-facil/
 
 ## Funcionalidades
 
